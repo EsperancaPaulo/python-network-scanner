@@ -36,8 +36,24 @@ def scan_target(target, start_port, end_port):
 
 
 target = input("Enter target IP address: ")
-start_port = int(input("Start port: "))
-end_port = int(input("End port: "))
+
+while True:
+    try:
+        start_port = int(input("Start port: "))
+        end_port = int(input("End port: "))
+
+        if start_port < 1 or end_port > 65535:
+            print("Ports must be between 1 and 65535.\n")
+            continue
+
+        if start_port > end_port:
+            print("Start port cannot be greater than end port.\n")
+            continue
+
+        break
+
+    except ValueError:
+        print("Please enter valid numbers.\n")
 
 print(f"\nScanning {target} from port {start_port} to {end_port}")
 print("-" * 50)
