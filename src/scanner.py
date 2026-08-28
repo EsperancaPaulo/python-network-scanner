@@ -2,6 +2,22 @@ import socket
 import time
 
 
+# Common network services
+SERVICES = {
+    21: "FTP",
+    22: "SSH",
+    23: "Telnet",
+    25: "SMTP",
+    53: "DNS",
+    80: "HTTP",
+    110: "POP3",
+    143: "IMAP",
+    443: "HTTPS",
+    3306: "MySQL",
+    3389: "RDP"
+}
+
+
 def scan_port(target_ip, port):
     """Check if one TCP port is open."""
     try:
@@ -28,8 +44,10 @@ def scan_target(target_ip, start_port, end_port):
     return open_ports
 
 
+# Get target from user
 target = input("Enter target hostname or IP address: ")
 
+# Resolve hostname to IP address
 try:
     target_ip = socket.gethostbyname(target)
     print(f"Resolved target: {target} -> {target_ip}")
@@ -39,6 +57,7 @@ except socket.gaierror:
     exit()
 
 
+# Get and validate port range
 while True:
     try:
         start_port = int(input("Start port: "))
@@ -58,7 +77,8 @@ while True:
         print("Please enter valid numbers.\n")
 
 
-print(f"\nScanning {target} ({target_ip}) from port {start_port} to {end_port}")
+print(f"\nScanning {target} ({target_ip})")
+print(f"Ports: {start_port} - {end_port}")
 print("-" * 50)
 
 start_time = time.time()
@@ -70,7 +90,8 @@ print("-" * 50)
 
 if open_ports:
     for port in open_ports:
-        print(f"Port {port} is OPEN")
+        service = SERVICES.get(port, "Unknown service")
+        print(f"Port {port} is OPEN ({service})")
 else:
     print("No open ports found.")
 
